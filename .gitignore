@@ -1,0 +1,73 @@
+#-------------------------
+# Operating Specific Junk Files
+#-------------------------
+
+# OS X
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*
+
+#-------------------------
+# Environment Files
+#-------------------------
+# Jangan lacak .env di version control demi keamanan kredensial
+.env
+.env.local
+.env.*.local
+.vagrant
+Vagrantfile
+
+#-------------------------
+# Temporary & Runtime Files (CodeIgniter 4)
+#-------------------------
+/writable/cache/*
+!/writable/cache/index.html
+
+/writable/logs/*
+!/writable/logs/index.html
+
+/writable/session/*
+!/writable/session/index.html
+
+/writable/uploads/*
+!/writable/uploads/index.html
+!/writable/uploads/bukti/
+/writable/uploads/bukti/*
+!/writable/uploads/bukti/index.html
+
+/writable/debugbar/*
+!/writable/debugbar/index.html
+
+/writable/**/*.db
+/writable/**/*.sqlite
+
+php_errors.log
+
+#-------------------------
+# Test Files
+#-------------------------
+/tests/coverage*
+/phpunit
+/results/
+/phpunit.xml
+
+#-------------------------
+# IDE / Development Files
+#-------------------------
+.idea/
+*.iml
+.vscode/
+.php-version
