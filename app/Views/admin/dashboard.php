@@ -96,11 +96,16 @@
                 class="text-center <?= service('uri')->getSegment(2) === 'guru' ? 'text-primary fw-bold' : 'text-dark' ?>">
                 <i class="bi bi-person-badge-fill"></i><br><small>Guru</small>
             </a>
-            <a href="<?= base_url('logout') ?>" class="text-center text-danger">
+            <button type="button"
+                class="border-0 bg-transparent p-0 text-center text-danger logout-trigger"
+                data-bs-toggle="modal"
+                data-bs-target="#modalLogout">
                 <i class="bi bi-box-arrow-right"></i><br><small>Logout</small>
-            </a>
+            </button>
         </div>
     </nav>
+
+    <?= view('partials/logout_modal') ?>
 
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">

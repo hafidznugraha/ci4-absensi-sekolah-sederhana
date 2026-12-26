@@ -118,9 +118,12 @@
                     class="nav-link text-dark <?= service('uri')->getSegment(2) === 'guru' ? 'fw-bold text-primary' : '' ?>">
                     <div><i class="bi bi-person-badge-fill"></i><br><small>Guru</small></div>
                 </a>
-                <a href="<?= base_url('logout') ?>" class="nav-link text-danger">
+                <button type="button"
+                    class="nav-link text-danger border-0 bg-transparent logout-trigger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalLogout">
                     <div><i class="bi bi-box-arrow-right"></i><br><small>Logout</small></div>
-                </a>
+                </button>
             </div>
         </div>
     </nav>
@@ -298,11 +301,16 @@
                 class="text-center <?= service('uri')->getSegment(2) === 'guru' ? 'text-primary fw-bold' : 'text-dark' ?>">
                 <i class="bi bi-person-badge-fill"></i><br><small>Guru</small>
             </a>
-            <a href="<?= base_url('logout') ?>" class="text-center text-danger">
+            <button type="button"
+                class="border-0 bg-transparent p-0 text-center text-danger logout-trigger"
+                data-bs-toggle="modal"
+                data-bs-target="#modalLogout">
                 <i class="bi bi-box-arrow-right"></i><br><small>Logout</small>
-            </a>
+            </button>
         </div>
     </nav>
+
+    <?= view('partials/logout_modal') ?>
 
     <script>
         function editSiswa(id, nama, nis, emailPrefix) {
