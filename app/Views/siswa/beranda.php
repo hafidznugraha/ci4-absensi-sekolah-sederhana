@@ -94,18 +94,23 @@
         </div>
     </main>
 
-    <div class="modal fade" id="modalPeringatan" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true"
-        data-bs-backdrop="static" data-bs-keyboard="false">
-        <div class="modal-dialog modal-dialog-centered">
+    <div class="modal fade" id="modalPeringatan" tabindex="-1" aria-labelledby="modalPeringatanLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-confirm-mobile">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title m-auto" id="modalLabel">Peringatan</h5>
+                <div class="modal-header border-0 pb-0 pt-3 align-items-start">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="modal-icon-badge is-warning" aria-hidden="true">
+                            <i class="bi bi-clock-history fs-5"></i>
+                        </span>
+                        <h5 class="modal-title mb-0" id="modalPeringatanLabel">Waktu Absensi Belum Dibuka</h5>
+                    </div>
+                    <button type="button" class="btn-close mt-1" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
-                <div class="modal-body text-center">
-                    Absensi hanya bisa dilakukan antara <strong>07:00 - 12:00</strong>.
+                <div class="modal-body pt-3 pb-2" style="color: #4A5568; font-size: 0.95rem;">
+                    Pengisian absensi hanya tersedia pada pukul <strong>07.00 sampai 12.00</strong> di hari sekolah.
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Oke</button>
+                <div class="modal-footer border-0 bg-transparent pt-2 pb-3 single-action">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Mengerti</button>
                 </div>
             </div>
         </div>

@@ -83,43 +83,7 @@
         </div>
     </main>
 
-    <div class="modal fade" id="modalEditPassword" tabindex="-1" aria-hidden="true"
-        data-bs-backdrop="static" data-bs-keyboard="false">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <form action="<?= base_url('siswa/profil/update') ?>" method="post">
-                    <div class="modal-header border-0">
-                        <h5 class="modal-title">Ubah Password</h5>
-                    </div>
-                    <div class="modal-body">
-                        <?php if (session()->getFlashdata('error')): ?>
-                            <div class="alert alert-danger"><?= session()->getFlashdata('error') ?></div>
-                        <?php endif ?>
-                        <div class="mb-3 text-start">
-                            <label for="password" class="form-label">Password Baru</label>
-                            <input type="password"
-                                name="password"
-                                id="password"
-                                class="form-control"
-                                required>
-                        </div>
-                    </div>
-                    <div class="modal-footer border-0">
-                        <button type="button"
-                            class="btn btn-secondary"
-                            data-bs-dismiss="modal">
-                            Batal
-                        </button>
-                        <button type="submit"
-                            class="btn btn-primary">
-                            Simpan
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
+    <?= view('partials/password_modal', ['action' => 'siswa/profil/update']) ?>
     <?= view('partials/logout_modal') ?>
 
     <div id="toastContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1055"></div>
