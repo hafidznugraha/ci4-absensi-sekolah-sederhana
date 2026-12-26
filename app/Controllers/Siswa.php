@@ -15,23 +15,13 @@ class Siswa extends BaseController
         $this->absensiModel = new AbsensiModel();
     }
 
-    protected function cekLoginSiswa()
+    /**
+     * Ambil status libur akhir pekan dan daftar jadwal untuk hari ini.
+     *
+     * @return array{bool, array}
+     */
+    private function getJadwalHariIni(): array
     {
-        $session = session();
-        if (! $session->get('logged_in') || $session->get('role') !== 'siswa') {
-            return redirect()->to('/login')->send();
-        }
-    }
-
-    public function index()
-    {
-        return redirect()->to('/siswa/beranda');
-    }
-
-    public function beranda()
-    {
-        $this->cekLoginSiswa();
-
         $hariIng = date('l');
         $mapHari = [
             'Sunday'    => 'Minggu',
@@ -42,18 +32,30 @@ class Siswa extends BaseController
             'Friday'    => 'Jumat',
             'Saturday'  => 'Sabtu',
         ];
-        $hariIndo = $mapHari[$hariIng] ?? $hariIng;
-
+        $hariIndo  = $mapHari[$hariIng] ?? $hariIng;
         $isWeekend = in_array($hariIng, ['Saturday', 'Sunday']);
 
-        $jadwalModel = new JadwalModel();
-        $jadwalHariIni = [];
-        if (! $isWeekend) {
-            $jadwalHariIni = $jadwalModel
-                ->where('hari', $hariIndo)
-                ->orderBy('jam_mulai', 'ASC')
-                ->findAll();
+        if ($isWeekend) {
+            return [true, []];
         }
+
+        $jadwalModel = new JadwalModel();
+        $jadwalHariIni = $jadwalModel
+            ->where('hari', $hariIndo)
+            ->orderBy('jam_mulai', 'ASC')
+            ->findAll();
+
+        return [false, $jadwalHariIni];
+    }
+
+    public function index()
+    {
+        return redirect()->to('/siswa/beranda');
+    }
+
+    public function beranda()
+    {
+        [$isWeekend, $jadwalHariIni] = $this->getJadwalHariIni();
 
         $today = date('Y-m-d');
         $already = (bool) $this->absensiModel
@@ -76,23 +78,7 @@ class Siswa extends BaseController
 
     public function absen()
     {
-        $this->cekLoginSiswa();
-
-        $hariIng = date('l');
-        $mapHari = [
-            'Sunday'    => 'Minggu',
-            'Monday'    => 'Senin',
-            'Tuesday'   => 'Selasa',
-            'Wednesday' => 'Rabu',
-            'Thursday'  => 'Kamis',
-            'Friday'    => 'Jumat',
-            'Saturday'  => 'Sabtu',
-        ];
-        $hariIndo = $mapHari[$hariIng] ?? $hariIng;
-        $isWeekend = in_array($hariIng, ['Saturday', 'Sunday']);
-
-        $jadwalModel = new JadwalModel();
-        $jadwalHariIni = $isWeekend ? [] : $jadwalModel->where('hari', $hariIndo)->findAll();
+        [$isWeekend, $jadwalHariIni] = $this->getJadwalHariIni();
 
         $today = date('Y-m-d');
         $sudahAbsen = $this->absensiModel
@@ -122,22 +108,7 @@ class Siswa extends BaseController
 
     public function submitAbsen()
     {
-        $this->cekLoginSiswa();
-
-        $hariIng = date('l');
-        $mapHari = [
-            'Sunday'    => 'Minggu',
-            'Monday'    => 'Senin',
-            'Tuesday'   => 'Selasa',
-            'Wednesday' => 'Rabu',
-            'Thursday'  => 'Kamis',
-            'Friday'    => 'Jumat',
-            'Saturday'  => 'Sabtu',
-        ];
-        $hariIndo = $mapHari[$hariIng] ?? $hariIng;
-        $isWeekend = in_array($hariIng, ['Saturday', 'Sunday']);
-        $jadwalModel = new JadwalModel();
-        $jadwalHariIni = $isWeekend ? [] : $jadwalModel->where('hari', $hariIndo)->findAll();
+        [$isWeekend, $jadwalHariIni] = $this->getJadwalHariIni();
 
         $today = date('Y-m-d');
         $sudahAbsen = $this->absensiModel
@@ -196,7 +167,6 @@ class Siswa extends BaseController
 
     public function riwayat()
     {
-        $this->cekLoginSiswa();
         $nama = session('nama');
         $nis  = session('nis');
         $riwayat = $this->absensiModel
@@ -214,7 +184,6 @@ class Siswa extends BaseController
 
     public function profil()
     {
-        $this->cekLoginSiswa();
         $userModel = new UserModel();
         $user = $userModel->find(session()->get('user_id'));
 
@@ -223,25 +192,13 @@ class Siswa extends BaseController
         ]);
     }
 
-    public function editProfil()
-    {
-        $this->cekLoginSiswa();
-        $userModel = new UserModel();
-        $user = $userModel->find(session()->get('user_id'));
-
-        return view('siswa/edit_profil', [
-            'user' => $user
-        ]);
-    }
-
     public function updateProfil()
     {
-        $this->cekLoginSiswa();
         $password = $this->request->getPost('password');
         if (empty($password)) {
             return redirect()->back()->with('error', 'Password tidak boleh kosong.');
         }
-        $userModel = new \App\Models\UserModel();
+        $userModel = new UserModel();
         $userModel->update(
             session()->get('user_id'),
             ['password' => $password]

@@ -8,14 +8,6 @@ use Dompdf\Dompdf;
 
 class Admin extends BaseController
 {
-    protected function cekLoginAdmin()
-    {
-        if (!session()->get('logged_in') || session()->get('role') !== 'admin') {
-            return redirect()->to(base_url('login'))->send();
-            exit;
-        }
-    }
-
     protected function generatePdf($view, $data, $filename = 'file.pdf', $orientation = 'portrait')
     {
         $dompdf = new Dompdf();
@@ -32,17 +24,11 @@ class Admin extends BaseController
 
     public function index()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         return redirect()->to('/admin/dashboard');
     }
 
     public function dashboard()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $userModel   = new UserModel();
         $jadwalModel = new JadwalModel();
 
@@ -58,9 +44,6 @@ class Admin extends BaseController
 
     public function siswa()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $userModel = new UserModel();
 
         $data['siswa'] = $userModel
@@ -72,9 +55,6 @@ class Admin extends BaseController
 
     public function rekapSiswaPdf()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $userModel = new UserModel();
 
         $data['siswa'] = $userModel
@@ -90,9 +70,6 @@ class Admin extends BaseController
 
     public function tambahSiswa()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $db = \Config\Database::connect();
 
         $data = [
@@ -112,9 +89,6 @@ class Admin extends BaseController
 
     public function updateSiswa()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $id          = $this->request->getPost('id');
         $emailPrefix = trim($this->request->getPost('email_prefix'));
 
@@ -138,9 +112,6 @@ class Admin extends BaseController
 
     public function hapusSiswa($id)
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $userModel = new UserModel();
         $userModel->delete($id);
 
@@ -149,9 +120,6 @@ class Admin extends BaseController
 
     public function guru()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $userModel = new UserModel();
 
         $data['guru'] = $userModel
@@ -163,9 +131,6 @@ class Admin extends BaseController
 
     public function rekapGuruPdf()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $userModel = new UserModel();
 
         $data['guru'] = $userModel
@@ -181,9 +146,6 @@ class Admin extends BaseController
 
     public function tambahGuru()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $data = [
             'nama'     => $this->request->getPost('nama'),
             'email'    => $this->request->getPost('email_prefix') . '@guru.com',
@@ -199,9 +161,6 @@ class Admin extends BaseController
 
     public function updateGuru()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $id = $this->request->getPost('id');
 
         $data = [
@@ -223,9 +182,6 @@ class Admin extends BaseController
 
     public function hapusGuru($id)
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $userModel = new UserModel();
         $userModel->delete($id);
 
@@ -234,9 +190,6 @@ class Admin extends BaseController
 
     public function jadwal()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $jadwalModel = new JadwalModel();
 
         $data['jadwal'] = $jadwalModel
@@ -258,9 +211,6 @@ class Admin extends BaseController
 
     public function tambahJadwal()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $jadwalModel = new JadwalModel();
 
         $hari       = $this->request->getPost('hari');
@@ -268,22 +218,8 @@ class Admin extends BaseController
         $jamMulai   = $this->request->getPost('jam_mulai');
         $jamSelesai = $this->request->getPost('jam_selesai');
 
-        if ($jamSelesai <= $jamMulai) {
-            return redirect()->back()
-                ->with('error', 'Jam selesai harus lebih besar dari jam mulai.');
-        }
-
-        $bentrok = $jadwalModel
-            ->where('hari', $hari)
-            ->groupStart()
-            ->where("'$jamMulai' < jam_selesai")
-            ->where("'$jamSelesai' > jam_mulai")
-            ->groupEnd()
-            ->first();
-
-        if ($bentrok) {
-            return redirect()->back()
-                ->with('error', 'Jadwal bentrok dengan jadwal lain di hari yang sama.');
+        if ($error = $this->validateJadwal($jadwalModel, $hari, $jamMulai, $jamSelesai)) {
+            return redirect()->back()->with('error', $error);
         }
 
         $jadwalModel->insert([
@@ -298,34 +234,16 @@ class Admin extends BaseController
 
     public function updateJadwal()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $jadwalModel = new JadwalModel();
 
-        $id         = $this->request->getPost('id');
+        $id         = (int) $this->request->getPost('id');
         $hari       = $this->request->getPost('hari');
         $mapel      = $this->request->getPost('mapel');
         $jamMulai   = $this->request->getPost('jam_mulai');
         $jamSelesai = $this->request->getPost('jam_selesai');
 
-        if ($jamSelesai <= $jamMulai) {
-            return redirect()->back()
-                ->with('error', 'Jam selesai harus lebih besar dari jam mulai.');
-        }
-
-        $bentrok = $jadwalModel
-            ->where('hari', $hari)
-            ->where('id !=', $id)
-            ->groupStart()
-            ->where("'$jamMulai' < jam_selesai")
-            ->where("'$jamSelesai' > jam_mulai")
-            ->groupEnd()
-            ->first();
-
-        if ($bentrok) {
-            return redirect()->back()
-                ->with('error', 'Jadwal bentrok dengan jadwal lain di hari yang sama.');
+        if ($error = $this->validateJadwal($jadwalModel, $hari, $jamMulai, $jamSelesai, $id)) {
+            return redirect()->back()->with('error', $error);
         }
 
         $jadwalModel->update($id, [
@@ -338,11 +256,36 @@ class Admin extends BaseController
         return redirect()->to(base_url('admin/jadwal'));
     }
 
+    /**
+     * Validasi jam selesai dan bentrok jadwal di hari yang sama.
+     */
+    private function validateJadwal(JadwalModel $jadwalModel, string $hari, string $jamMulai, string $jamSelesai, ?int $excludeId = null): ?string
+    {
+        if ($jamSelesai <= $jamMulai) {
+            return 'Jam selesai harus lebih besar dari jam mulai.';
+        }
+
+        $query = $jadwalModel->where('hari', $hari);
+        if ($excludeId !== null) {
+            $query->where('id !=', $excludeId);
+        }
+
+        $bentrok = $query
+            ->groupStart()
+            ->where("'$jamMulai' < jam_selesai")
+            ->where("'$jamSelesai' > jam_mulai")
+            ->groupEnd()
+            ->first();
+
+        if ($bentrok) {
+            return 'Jadwal bentrok dengan jadwal lain di hari yang sama.';
+        }
+
+        return null;
+    }
+
     public function hapusJadwal($id)
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $jadwalModel = new JadwalModel();
         $jadwalModel->delete($id);
 
@@ -351,9 +294,6 @@ class Admin extends BaseController
 
     public function rekapJadwalPdf()
     {
-        $redirect = $this->cekLoginAdmin();
-        if ($redirect) return $redirect;
-
         $jadwalModel = new JadwalModel();
 
         $data['jadwal'] = $jadwalModel

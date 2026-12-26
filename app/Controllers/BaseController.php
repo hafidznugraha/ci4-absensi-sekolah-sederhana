@@ -55,11 +55,4 @@ abstract class BaseController extends Controller
 
         // E.g.: $this->session = service('session');
     }
-
-    protected function cekLoginSiswa()
-    {
-        if (!session()->get('logged_in') || session()->get('role') !== 'siswa') {
-            return redirect()->to('/login')->send(); // langsung stop eksekusi
-        }
-    }
 }

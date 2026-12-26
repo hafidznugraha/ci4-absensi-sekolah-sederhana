@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\AbsensiModel;
+use App\Models\UserModel;
 use Dompdf\Dompdf;
 
 class Guru extends BaseController
@@ -14,9 +15,7 @@ class Guru extends BaseController
 
     public function beranda()
     {
-        $this->cekLoginGuru();
-
-        $absensiModel = new \App\Models\AbsensiModel();
+        $absensiModel = new AbsensiModel();
 
         $absensi = $absensiModel
             ->select([
@@ -59,18 +58,9 @@ class Guru extends BaseController
         return redirect()->to('/guru/beranda');
     }
 
-    private function cekLoginGuru()
-    {
-        if (!session()->get('logged_in') || session()->get('role') !== 'guru') {
-            return redirect()->to('/login')->send();
-        }
-    }
-
     public function rekap()
     {
-        $this->cekLoginGuru();
-
-        $absensiModel = new \App\Models\AbsensiModel();
+        $absensiModel = new AbsensiModel();
         $absensi = $absensiModel
             ->select(['id', 'nama', 'nis', 'status', 'created_at AS waktu'])
             ->where('tanggal', date('Y-m-d'))        // atau rentang tanggal tertentu
@@ -96,9 +86,7 @@ class Guru extends BaseController
 
     public function profil()
     {
-        $this->cekLoginGuru();
-
-        $userModel = new \App\Models\UserModel();
+        $userModel = new UserModel();
         $guru      = $userModel->find(session()->get('user_id'));
 
         return view('guru/profil', [
@@ -108,11 +96,10 @@ class Guru extends BaseController
 
     public function updateProfil()
     {
-        $this->cekLoginGuru();
         $idGuru   = session()->get('user_id');
         $password = $this->request->getPost('password');
 
-        $userModel = new \App\Models\UserModel();
+        $userModel = new UserModel();
         $userModel->update($idGuru, [
             'password' => $password,
         ]);
