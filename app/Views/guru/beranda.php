@@ -93,9 +93,12 @@
                     class="nav-link text-dark <?= service('uri')->getSegment(2) === 'profil' ? 'fw-bold text-primary' : '' ?>">
                     <div><i class="bi bi-person-circle"></i><br><small>Profil</small></div>
                 </a>
-                <a href="<?= base_url('logout') ?>" class="nav-link text-danger">
+                <button type="button"
+                    class="nav-link text-danger border-0 bg-transparent logout-trigger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalLogout">
                     <div><i class="bi bi-box-arrow-right"></i><br><small>Logout</small></div>
-                </a>
+                </button>
             </div>
         </div>
     </nav>
@@ -175,11 +178,16 @@
                 class="<?= service('uri')->getSegment(2) === 'profil' ? 'text-primary fw-bold' : 'text-dark' ?>">
                 <i class="bi bi-person-fill"></i><br><small>Profil</small>
             </a>
-            <a href="<?= base_url('logout') ?>" class="text-danger">
+            <button type="button"
+                class="border-0 bg-transparent p-0 text-danger text-center logout-trigger"
+                data-bs-toggle="modal"
+                data-bs-target="#modalLogout">
                 <i class="bi bi-box-arrow-right"></i><br><small>Logout</small>
-            </a>
+            </button>
         </div>
     </nav>
+
+    <?= view('partials/logout_modal') ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>

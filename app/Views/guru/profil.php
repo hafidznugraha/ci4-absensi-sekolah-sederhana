@@ -83,9 +83,12 @@
                     class="nav-link text-dark <?= service('uri')->getSegment(2) === 'profil' ? 'fw-bold text-primary' : '' ?>">
                     <div><i class="bi bi-person-circle"></i><br><small>Profil</small></div>
                 </a>
-                <a href="<?= base_url('logout') ?>" class="nav-link text-danger">
+                <button type="button"
+                    class="nav-link text-danger border-0 bg-transparent logout-trigger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalLogout">
                     <div><i class="bi bi-box-arrow-right"></i><br><small>Logout</small></div>
-                </a>
+                </button>
             </div>
         </div>
     </nav>
@@ -160,11 +163,16 @@
                 class="<?= service('uri')->getSegment(2) === 'profil' ? 'text-primary fw-bold' : 'text-dark' ?>">
                 <i class="bi bi-person-fill"></i><br><small>Profil</small>
             </a>
-            <a href="<?= base_url('logout') ?>" class="text-danger">
+            <button type="button"
+                class="border-0 bg-transparent p-0 text-danger text-center logout-trigger"
+                data-bs-toggle="modal"
+                data-bs-target="#modalLogout">
                 <i class="bi bi-box-arrow-right"></i><br><small>Logout</small>
-            </a>
+            </button>
         </div>
     </nav>
+
+    <?= view('partials/logout_modal') ?>
 
 
     <div id="toastContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1055"></div>
