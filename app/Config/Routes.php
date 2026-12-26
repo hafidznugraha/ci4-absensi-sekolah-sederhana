@@ -22,7 +22,7 @@ $routes->get('auth/logout', 'Auth::logout');
 // =====================================
 // ADMIN
 // =====================================
-$routes->group('admin', function ($routes) {
+$routes->group('admin', ['filter' => 'roleAdmin'], function ($routes) {
 
     $routes->get('/', 'Admin::index');
     $routes->get('dashboard', 'Admin::dashboard');

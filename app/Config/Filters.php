@@ -34,8 +34,9 @@ class Filters extends BaseFilters
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
+        'roleAdmin'  => \App\Filters\RoleAdmin::class,
         'roleGuru'   => \App\Filters\RoleGuru::class,
-        'roleSiswa' => \App\Filters\RoleSiswa::class,
+        'roleSiswa'  => \App\Filters\RoleSiswa::class,
     ];
 
     /**
