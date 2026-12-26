@@ -3,109 +3,47 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Beranda Siswa</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="icon" href="<?= base_url('assets/img/logo.png') ?>" type="image/x-icon">
+    <?= view('partials/app_shell_styles') ?>
     <style>
-        body {
-            background-color: #F0F3FA;
-            font-family: 'Segoe UI', sans-serif;
-            margin: 0;
-            padding: 16px;
-        }
-
         .container-custom {
             max-width: 700px;
-            margin: auto;
+            margin: 0 auto;
         }
 
-        .card {
-            background: white;
-            border-radius: 16px;
-            padding: 20px 24px;
-            border: 1px solid #D5DEEF;
-            margin-bottom: 24px;
-        }
-
-        .btn-primary {
-            background-color: #628ECB;
-            border-color: #628ECB;
-        }
-
-        .btn-primary:hover {
-            background-color: #395886;
-            border-color: #395886;
+        .app-card {
+            margin-bottom: 16px;
         }
 
         h5,
         h6 {
             font-weight: 600;
-        }
-
-        .nav-link:hover {
-            color: #395886;
-            transition: 0.2s;
-        }
-
-        @media (min-width: 768px) {
-            body {
-                padding-top: 100px;
-            }
-        }
-
-        @media (max-width: 767px) {
-            .container-custom {
-                margin-top: 10px !important;
-                padding-top: 0 !important;
-            }
+            color: #1A3962;
         }
     </style>
 </head>
 
 <body>
-    <!-- nav desktop -->
-    <nav class="navbar navbar-expand bg-white border-bottom shadow-sm d-none d-md-flex position-fixed top-0 start-0 end-0 px-4 py-2 z-3">
-        <div class="container-fluid d-flex justify-content-between align-items-center">
-            <div class="d-flex align-items-center gap-2">
-                <img src="<?= base_url('assets/img/logo.png') ?>" alt="Logo" style="height: 36px;">
-                <span class="fw-semibold text-primary">SMP SHANTI SATYA SUNDARA</span>
-            </div>
-            <div class="d-flex gap-4 text-center">
-                <a href="<?= base_url('siswa/beranda') ?>" class="nav-link text-dark <?= service('uri')->getSegment(2) === 'beranda' ? 'fw-bold text-primary' : '' ?>">
-                    <div><i class="bi bi-house-fill"></i><br><small>Beranda</small></div>
-                </a>
-                <a href="<?= base_url('siswa/riwayat') ?>" class="nav-link text-dark <?= service('uri')->getSegment(2) === 'riwayat' ? 'fw-bold text-primary' : '' ?>">
-                    <div><i class="bi bi-clock-history"></i><br><small>Riwayat</small></div>
-                </a>
-                <a href="<?= base_url('siswa/profil') ?>" class="nav-link text-dark <?= service('uri')->getSegment(2) === 'profil' ? 'fw-bold text-primary' : '' ?>">
-                    <div><i class="bi bi-person-fill"></i><br><small>Profil</small></div>
-                </a>
-                <button type="button"
-                    class="nav-link text-danger border-0 bg-transparent logout-trigger"
-                    data-bs-toggle="modal"
-                    data-bs-target="#modalLogout">
-                    <div><i class="bi bi-box-arrow-right"></i><br><small>Logout</small></div>
-                </button>
-            </div>
-        </div>
-    </nav>
+    <?= view('partials/app_nav', ['role' => 'siswa']) ?>
 
-    <div class="container-custom">
-        <div class="card text-center">
+    <main class="container container-custom py-3 py-md-2">
+        <div class="app-card text-center">
             <h5 class="mb-1">Hi, <?= esc($nama) ?>!</h5>
-            <p class="mb-0"><small>NIS: <?= esc($nis) ?></small></p>
+            <p class="mb-0 text-muted"><small>NIS: <?= esc($nis) ?></small></p>
         </div>
 
-        <div class="card">
+        <div class="app-card">
             <h6 class="mb-3">Jadwal Hari Ini</h6>
             <?php if (!empty($jadwal)): ?>
                 <ul class="list-group">
                     <?php foreach ($jadwal as $item): ?>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
                             <span><?= esc($item['mapel']) ?></span>
-                            <span class="text-muted"><?= date('H:i', strtotime($item['jam_mulai'])) ?> - <?= date('H:i', strtotime($item['jam_selesai'])) ?></span>
+                            <span class="text-muted text-nowrap small"><?= date('H:i', strtotime($item['jam_mulai'])) ?> - <?= date('H:i', strtotime($item['jam_selesai'])) ?></span>
                         </li>
                     <?php endforeach; ?>
                 </ul>
@@ -114,7 +52,7 @@
             <?php endif; ?>
         </div>
 
-        <div class="card text-center">
+        <div class="app-card text-center mb-0">
             <p class="mb-3">Sudah siap untuk mengisi absensi hari ini?</p>
 
             <?php
@@ -124,11 +62,11 @@
             ?>
 
             <?php if ($alreadyAbsen): ?>
-                <button class="btn btn-secondary w-100" disabled>
+                <button class="btn btn-secondary w-100" style="min-height: 44px;" disabled>
                     Sudah melakukan absensi
                 </button>
             <?php elseif ($isWeekend || !$adaJadwal): ?>
-                <button class="btn btn-secondary w-100" disabled>
+                <button class="btn btn-secondary w-100" style="min-height: 44px;" disabled>
                     Tidak dapat absensi untuk hari ini
                 </button>
             <?php else: ?>
@@ -140,11 +78,13 @@
                 ?>
                 <?php if ($bisaAbsen): ?>
                     <a href="<?= base_url('siswa/absen') ?>"
-                        class="btn btn-primary w-100">
+                        class="btn btn-primary w-100 d-inline-flex align-items-center justify-content-center"
+                        style="min-height: 44px;">
                         Isi Absensi
                     </a>
                 <?php else: ?>
                     <button class="btn btn-primary w-100"
+                        style="min-height: 44px;"
                         data-bs-toggle="modal"
                         data-bs-target="#modalPeringatan">
                         Isi Absensi
@@ -152,7 +92,7 @@
                 <?php endif ?>
             <?php endif ?>
         </div>
-    </div>
+    </main>
 
     <div class="modal fade" id="modalPeringatan" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true"
         data-bs-backdrop="static" data-bs-keyboard="false">
@@ -170,27 +110,6 @@
             </div>
         </div>
     </div>
-
-    <!-- nav mobile -->
-    <nav class="navbar fixed-bottom bg-white border-top d-flex d-md-none w-100">
-        <div class="container d-flex justify-content-around text-center">
-            <a href="<?= base_url('siswa/beranda') ?>" class="text-decoration-none <?= service('uri')->getSegment(2) == 'beranda' ? 'text-primary fw-bold' : 'text-dark' ?>">
-                <div><i class="bi bi-house-fill"></i><br><small>Beranda</small></div>
-            </a>
-            <a href="<?= base_url('siswa/riwayat') ?>" class="text-decoration-none <?= service('uri')->getSegment(2) == 'riwayat' ? 'text-primary fw-bold' : 'text-dark' ?>">
-                <div><i class="bi bi-clock-history"></i><br><small>Riwayat</small></div>
-            </a>
-            <a href="<?= base_url('siswa/profil') ?>" class="text-decoration-none <?= service('uri')->getSegment(2) == 'profil' ? 'text-primary fw-bold' : 'text-dark' ?>">
-                <div><i class="bi bi-person-fill"></i><br><small>Profil</small></div>
-            </a>
-            <button type="button"
-                class="border-0 bg-transparent p-0 text-danger text-center logout-trigger"
-                data-bs-toggle="modal"
-                data-bs-target="#modalLogout">
-                <div><i class="bi bi-box-arrow-right"></i><br><small>Logout</small></div>
-            </button>
-        </div>
-    </nav>
 
     <?= view('partials/logout_modal') ?>
 
