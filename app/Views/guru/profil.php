@@ -3,48 +3,38 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Profil Saya</title>
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-        rel="stylesheet">
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
-        rel="stylesheet">
-    <link
-        rel="icon"
-        href="<?= base_url('assets/img/logo.png') ?>"
-        type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="icon" href="<?= base_url('assets/img/logo.png') ?>" type="image/x-icon">
+    <?= view('partials/app_shell_styles') ?>
     <style>
-        body {
-            background-color: #F0F3FA;
-            font-family: 'Segoe UI', sans-serif;
-            padding-top: 70px;
-        }
-
         .profile-card {
-            max-width: 400px;
-            border: none;
-            border-radius: 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid #D5DEEF;
+            border-radius: 16px;
+            background: #FFFFFF;
             overflow: hidden;
         }
 
         .profile-header {
-            background: linear-gradient(135deg, #628ECB 0%, #395886 100%);
-            padding: 2rem 1rem;
+            background-color: #1A3962;
+            padding: 1.75rem 1rem;
             color: #fff;
             text-align: center;
         }
 
         .profile-header .bi-person-circle {
-            font-size: 4rem;
-            opacity: .8;
+            font-size: 3.5rem;
+            opacity: .9;
         }
 
         .profile-header h4 {
             margin-top: .5rem;
             font-weight: 600;
+            margin-bottom: 0;
         }
 
         .profile-body {
@@ -56,8 +46,9 @@
         }
 
         .profile-body p strong {
-            width: 80px;
+            width: 72px;
             display: inline-block;
+            color: #1A3962;
         }
 
         .modal-content .form-control {
@@ -67,43 +58,20 @@
 </head>
 
 <body>
+    <?= view('partials/app_nav', ['role' => 'guru']) ?>
 
-    <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom fixed-top shadow-sm d-none d-md-flex">
-        <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
-            <div class="d-flex align-items-center gap-2">
-                <img src="<?= base_url('assets/img/logo.png') ?>" alt="Logo" style="height:36px">
-                <span class="fw-semibold text-primary">SMPN SWA BHUWANA PAKSA</span>
-            </div>
-            <div class="d-flex gap-4 text-center">
-                <a href="<?= base_url('guru/beranda') ?>"
-                    class="nav-link text-dark <?= service('uri')->getSegment(2) === 'beranda' ? 'fw-bold text-primary' : '' ?>">
-                    <div><i class="bi bi-house-fill"></i><br><small>Beranda</small></div>
-                </a>
-                <a href="<?= base_url('guru/profil') ?>"
-                    class="nav-link text-dark <?= service('uri')->getSegment(2) === 'profil' ? 'fw-bold text-primary' : '' ?>">
-                    <div><i class="bi bi-person-circle"></i><br><small>Profil</small></div>
-                </a>
-                <button type="button"
-                    class="nav-link text-danger border-0 bg-transparent logout-trigger"
-                    data-bs-toggle="modal"
-                    data-bs-target="#modalLogout">
-                    <div><i class="bi bi-box-arrow-right"></i><br><small>Logout</small></div>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <div class="container d-flex justify-content-center py-5">
-        <div class="card profile-card">
+    <main class="container d-flex justify-content-center py-4 py-md-5">
+        <div class="profile-card">
             <div class="profile-header">
-                <i class="bi bi-person-circle"></i>
+                <i class="bi bi-person-circle" aria-hidden="true"></i>
                 <h4>Profil Saya</h4>
             </div>
             <div class="profile-body">
                 <p><strong>Nama:</strong> <?= esc($user['nama']) ?></p>
-                <p><strong>Email:</strong> <?= esc($user['email']) ?></p>
+                <p class="text-break"><strong>Email:</strong> <?= esc($user['email']) ?></p>
                 <div class="text-center mt-3">
-                    <button class="btn btn-primary"
+                    <button class="btn btn-primary w-100"
+                        style="min-height: 44px;"
                         data-bs-toggle="modal"
                         data-bs-target="#modalEditPassword">
                         Ubah Password
@@ -111,7 +79,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
     <div class="modal fade" id="modalEditPassword" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -152,25 +120,6 @@
             </div>
         </div>
     </div>
-
-    <nav class="navbar fixed-bottom bg-white border-top d-flex d-md-none w-100">
-        <div class="container d-flex justify-content-around text-center">
-            <a href="<?= base_url('guru/beranda') ?>"
-                class="<?= service('uri')->getSegment(2) === 'beranda' ? 'text-primary fw-bold' : 'text-dark' ?>">
-                <i class="bi bi-house-fill"></i><br><small>Beranda</small>
-            </a>
-            <a href="<?= base_url('guru/profil') ?>"
-                class="<?= service('uri')->getSegment(2) === 'profil' ? 'text-primary fw-bold' : 'text-dark' ?>">
-                <i class="bi bi-person-fill"></i><br><small>Profil</small>
-            </a>
-            <button type="button"
-                class="border-0 bg-transparent p-0 text-danger text-center logout-trigger"
-                data-bs-toggle="modal"
-                data-bs-target="#modalLogout">
-                <i class="bi bi-box-arrow-right"></i><br><small>Logout</small>
-            </button>
-        </div>
-    </nav>
 
     <?= view('partials/logout_modal') ?>
 

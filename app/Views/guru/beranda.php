@@ -3,122 +3,51 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Beranda Guru</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="icon" href="<?= base_url('assets/img/logo.png') ?>" type="image/x-icon">
+    <?= view('partials/app_shell_styles') ?>
     <style>
-        body {
-            background-color: #F0F3FA;
-            padding-top: 70px;
-        }
-
         .main-container {
             max-width: 1000px;
             margin: 0 auto;
-            margin-bottom: 85px;
-            padding-left: 18px;
-            padding-right: 18px;
         }
 
-        .content-container {
-            background: white;
-            padding: 24px 20px 20px 20px;
-            border-radius: 16px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        .table thead {
+            background-color: #628ECB;
+            color: #fff;
         }
 
-        @media (max-width: 767px) {
-            body {
-                padding-top: 16px !important;
-            }
-
-            .main-container {
-                max-width: 100%;
-                margin-bottom: 95px;
-                padding-left: 10px;
-                padding-right: 10px;
-            }
-
-            .content-container {
-                padding: 15px 10px 15px 10px !important;
-                border-radius: 13px;
-                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.11);
-            }
-
-            .content-container h3,
-            .content-container h4 {
-                font-size: 1.08rem;
-            }
-
-            .table {
-                font-size: 13px;
-            }
-
-            .btn {
-                font-size: 0.97rem;
-            }
-        }
-
-        .btn-outline-primary {
-            white-space: nowrap;
-        }
-
-        .alert {
-            font-size: 1rem;
-            margin-bottom: 0;
-        }
-
-        .table-responsive {
-            margin-top: 10px;
+        .table td {
+            vertical-align: middle;
         }
     </style>
 </head>
 
 <body>
+    <?= view('partials/app_nav', ['role' => 'guru']) ?>
 
-    <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom fixed-top shadow-sm d-none d-md-flex">
-        <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
-            <div class="d-flex align-items-center gap-2">
-                <img src="<?= base_url('assets/img/logo.png') ?>" alt="Logo" style="height:36px">
-                <span class="fw-semibold text-primary">SMP SHANTI SATYA SUNDARA</span>
+    <main class="container main-container py-3 py-md-2">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+            <div>
+                <h4 class="page-title mb-1">Selamat datang, <?= esc($nama) ?></h4>
+                <p class="page-subtitle mb-0">Daftar Absensi Hari Ini (<?= esc($hari) ?>)</p>
             </div>
-            <div class="d-flex gap-4 text-center">
-                <a href="<?= base_url('guru/beranda') ?>"
-                    class="nav-link text-dark <?= service('uri')->getSegment(2) === 'beranda' ? 'fw-bold text-primary' : '' ?>">
-                    <div><i class="bi bi-house-fill"></i><br><small>Beranda</small></div>
-                </a>
-                <a href="<?= base_url('guru/profil') ?>"
-                    class="nav-link text-dark <?= service('uri')->getSegment(2) === 'profil' ? 'fw-bold text-primary' : '' ?>">
-                    <div><i class="bi bi-person-circle"></i><br><small>Profil</small></div>
-                </a>
-                <button type="button"
-                    class="nav-link text-danger border-0 bg-transparent logout-trigger"
-                    data-bs-toggle="modal"
-                    data-bs-target="#modalLogout">
-                    <div><i class="bi bi-box-arrow-right"></i><br><small>Logout</small></div>
-                </button>
-            </div>
+            <a href="<?= base_url('guru/rekap') ?>"
+                class="btn btn-outline-primary d-inline-flex align-items-center justify-content-center gap-1"
+                style="min-height: 44px; white-space: nowrap;">
+                <i class="bi bi-file-earmark-pdf"></i> Rekap PDF
+            </a>
         </div>
-    </nav>
 
-    <div class="main-container py-3">
-        <div class="content-container">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
-                <div>
-                    <div class="fw-semibold">Selamat datang, <?= esc($nama) ?></div>
-                    <div class="fw-normal mb-1">Daftar Absensi Hari Ini (<?= esc($hari) ?>)</div>
-                </div>
-                <a href="<?= base_url('guru/rekap') ?>" class="btn btn-outline-primary mt-2 mt-md-0">
-                    <i class="bi bi-file-earmark-pdf"></i> Rekap PDF
-                </a>
-            </div>
-
+        <!-- Desktop Table -->
+        <div class="app-card d-none d-md-block">
             <?php if (! empty($absensi)): ?>
                 <div class="table-responsive">
-                    <table class="table table-bordered table-hover mb-0">
-                        <thead class="table-primary">
+                    <table class="table table-hover mb-0">
+                        <thead>
                             <tr>
                                 <th>#</th>
                                 <th>Nama Siswa</th>
@@ -145,16 +74,16 @@
                                                 Lihat
                                             </a>
                                         <?php else: ?>
-                                            &mdash;
+                                            -
                                         <?php endif ?>
                                     </td>
                                     <td>
-                                        <?php if ($row['status'] === 'Menunggu' || $row['status'] === 'menunggu'): ?>
+                                        <?php if (strtolower($row['status']) === 'menunggu'): ?>
                                             <a href="<?= base_url('guru/konfirmasi/' . $row['id']) ?>" class="btn btn-success btn-sm">
                                                 Konfirmasi
                                             </a>
                                         <?php else: ?>
-                                            <span class="text-success">Terkonfirmasi</span>
+                                            <span class="text-success fw-medium">Terkonfirmasi</span>
                                         <?php endif ?>
                                     </td>
                                 </tr>
@@ -163,29 +92,55 @@
                     </table>
                 </div>
             <?php else: ?>
-                <div class="alert alert-info mt-3">Belum ada data absensi hari ini.</div>
+                <div class="alert alert-info mb-0">Belum ada data absensi hari ini.</div>
             <?php endif ?>
         </div>
-    </div>
 
-    <nav class="navbar fixed-bottom bg-white border-top d-flex d-md-none w-100">
-        <div class="container d-flex justify-content-around text-center">
-            <a href="<?= base_url('guru/beranda') ?>"
-                class="<?= service('uri')->getSegment(2) === 'beranda' ? 'text-primary fw-bold' : 'text-dark' ?>">
-                <i class="bi bi-house-fill"></i><br><small>Beranda</small>
-            </a>
-            <a href="<?= base_url('guru/profil') ?>"
-                class="<?= service('uri')->getSegment(2) === 'profil' ? 'text-primary fw-bold' : 'text-dark' ?>">
-                <i class="bi bi-person-fill"></i><br><small>Profil</small>
-            </a>
-            <button type="button"
-                class="border-0 bg-transparent p-0 text-danger text-center logout-trigger"
-                data-bs-toggle="modal"
-                data-bs-target="#modalLogout">
-                <i class="bi bi-box-arrow-right"></i><br><small>Logout</small>
-            </button>
+        <!-- Mobile Card List -->
+        <div class="d-md-none d-flex flex-column gap-2">
+            <?php if (! empty($absensi)): ?>
+                <?php foreach ($absensi as $row): ?>
+                    <div class="mobile-data-card">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <div>
+                                <div class="fw-semibold" style="color: #1A3962;"><?= esc($row['nama']) ?></div>
+                                <small class="text-muted">NIS: <?= esc($row['nis']) ?> &bull; <?= esc($row['waktu']) ?></small>
+                            </div>
+                            <span class="badge text-bg-light border" style="color: #1A3962; border-color: #D5DEEF !important;">
+                                <?= esc(ucfirst($row['status'])) ?>
+                            </span>
+                        </div>
+                        <?php if (! empty($row['keterangan'])): ?>
+                            <p class="text-muted small mb-2"><?= esc($row['keterangan']) ?></p>
+                        <?php endif ?>
+                        <div class="d-flex gap-2 pt-2 border-top align-items-center">
+                            <?php if (! empty($row['bukti'])): ?>
+                                <a href="<?= base_url($row['bukti']) ?>"
+                                    target="_blank"
+                                    class="btn btn-sm btn-outline-secondary flex-fill d-inline-flex align-items-center justify-content-center"
+                                    style="min-height: 40px;">
+                                    Lihat Bukti
+                                </a>
+                            <?php endif ?>
+                            <?php if (strtolower($row['status']) === 'menunggu'): ?>
+                                <a href="<?= base_url('guru/konfirmasi/' . $row['id']) ?>"
+                                    class="btn btn-success btn-sm flex-fill d-inline-flex align-items-center justify-content-center"
+                                    style="min-height: 40px;">
+                                    Konfirmasi
+                                </a>
+                            <?php else: ?>
+                                <span class="text-success small fw-semibold ms-auto">Terkonfirmasi</span>
+                            <?php endif ?>
+                        </div>
+                    </div>
+                <?php endforeach ?>
+            <?php else: ?>
+                <div class="mobile-data-card text-center text-muted py-4">
+                    Belum ada data absensi hari ini.
+                </div>
+            <?php endif ?>
         </div>
-    </nav>
+    </main>
 
     <?= view('partials/logout_modal') ?>
 
