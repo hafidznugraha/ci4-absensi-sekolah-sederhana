@@ -125,12 +125,15 @@
                                                     <hr class="dropdown-divider">
                                                 </li>
                                                 <li>
-                                                    <a href="<?= base_url('admin/siswa/hapus/' . $row['id']) ?>"
+                                                    <button type="button"
                                                         class="dropdown-item text-danger"
-                                                        onclick="return confirm('Hapus siswa ini?')">
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#modalHapus"
+                                                        data-delete-url="<?= base_url('admin/siswa/hapus/' . $row['id']) ?>"
+                                                        data-delete-label="<?= esc('akun siswa ' . $row['nama'], 'attr') ?>">
                                                         <i class="bi bi-trash me-2"></i>
                                                         Hapus
-                                                    </a>
+                                                    </button>
                                                 </li>
                                             </ul>
                                         </div>
@@ -171,12 +174,15 @@
                                 )">
                                 <i class="bi bi-pencil-square me-1"></i> Edit
                             </button>
-                            <a href="<?= base_url('admin/siswa/hapus/' . $row['id']) ?>"
+                            <button type="button"
                                 class="btn btn-sm btn-outline-danger flex-fill d-inline-flex align-items-center justify-content-center"
                                 style="min-height: 40px;"
-                                onclick="return confirm('Hapus siswa ini?')">
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalHapus"
+                                data-delete-url="<?= base_url('admin/siswa/hapus/' . $row['id']) ?>"
+                                data-delete-label="<?= esc('akun siswa ' . $row['nama'], 'attr') ?>">
                                 <i class="bi bi-trash me-1"></i> Hapus
-                            </a>
+                            </button>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -188,77 +194,80 @@
         </div>
     </main>
 
-    <div class="modal fade" id="modalTambah" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
+    <div class="modal fade" id="modalTambah" tabindex="-1" aria-labelledby="modalTambahSiswaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-responsive">
             <form action="<?= base_url('admin/siswa/tambah') ?>" method="post" class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah Siswa</h5>
+                    <h5 class="modal-title" id="modalTambahSiswaLabel">Tambah Siswa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label">Nama</label>
-                        <input type="text" name="nama" class="form-control" required>
+                        <label for="tambah-siswa-nama" class="form-label">Nama Lengkap</label>
+                        <input type="text" name="nama" id="tambah-siswa-nama" class="form-control" placeholder="Nama lengkap siswa" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">NIS</label>
-                        <input type="text" name="nis" class="form-control" required>
+                        <label for="tambah-siswa-nis" class="form-label">NIS</label>
+                        <input type="text" name="nis" id="tambah-siswa-nis" class="form-control" placeholder="Nomor induk siswa" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Email</label>
+                        <label for="tambah-siswa-email" class="form-label">Email</label>
                         <div class="input-group">
-                            <input type="text" name="email" class="form-control" required>
+                            <input type="text" name="email" id="tambah-siswa-email" class="form-control" placeholder="username" required>
                             <span class="input-group-text">@sekolah.com</span>
                         </div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Password</label>
-                        <input type="password" name="password" class="form-control" required>
+                    <div class="mb-1">
+                        <label for="tambah-siswa-password" class="form-label">Password</label>
+                        <input type="password" name="password" id="tambah-siswa-password" class="form-control" placeholder="Masukkan password awal" required>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <button type="button" class="btn btn-modal-cancel" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Siswa</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <div class="modal fade" id="modalEdit" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
+    <div class="modal fade" id="modalEdit" tabindex="-1" aria-labelledby="modalEditSiswaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-responsive">
             <form action="<?= base_url('admin/siswa/update') ?>" method="post" class="modal-content">
                 <input type="hidden" name="id" id="edit-id">
                 <div class="modal-header">
-                    <h5 class="modal-title">Edit Siswa</h5>
+                    <h5 class="modal-title" id="modalEditSiswaLabel">Edit Siswa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label">Nama</label>
+                        <label for="edit-nama" class="form-label">Nama Lengkap</label>
                         <input type="text" name="nama" id="edit-nama" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">NIS</label>
+                        <label for="edit-nis" class="form-label">NIS</label>
                         <input type="text" name="nis" id="edit-nis" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Email</label>
+                        <label for="edit-email" class="form-label">Email</label>
                         <div class="input-group">
-                            <input type="text" name="email_prefix" id="edit-email" class="form-control" required>
+                            <input type="text" name="email_prefix" id="edit-email" class="form-control" placeholder="username" required>
                             <span class="input-group-text">@sekolah.com</span>
                         </div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Password <small class="text-muted">(kosongkan jika tidak ganti)</small></label>
-                        <input type="password" name="password" id="edit-password" class="form-control">
+                    <div class="mb-1">
+                        <label for="edit-password" class="form-label">Password <small class="text-muted fw-normal">(kosongkan jika tidak diganti)</small></label>
+                        <input type="password" name="password" id="edit-password" class="form-control" placeholder="Password baru">
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Update</button>
+                    <button type="button" class="btn btn-modal-cancel" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
                 </div>
             </form>
         </div>
     </div>
 
+    <?= view('partials/delete_modal') ?>
     <?= view('partials/logout_modal') ?>
 
     <script>

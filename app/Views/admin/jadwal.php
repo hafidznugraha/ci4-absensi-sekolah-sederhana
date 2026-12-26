@@ -132,12 +132,15 @@
                                                     <hr class="dropdown-divider">
                                                 </li>
                                                 <li>
-                                                    <a href="<?= base_url('admin/jadwal/hapus/' . $j['id']) ?>"
+                                                    <button type="button"
                                                         class="dropdown-item text-danger"
-                                                        onclick="return confirm('Yakin ingin menghapus jadwal ini?')">
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#modalHapus"
+                                                        data-delete-url="<?= base_url('admin/jadwal/hapus/' . $j['id']) ?>"
+                                                        data-delete-label="<?= esc('jadwal ' . $j['mapel'] . ' (' . $j['hari'] . ')', 'attr') ?>">
                                                         <i class="bi bi-trash me-2"></i>
                                                         Hapus
-                                                    </a>
+                                                    </button>
                                                 </li>
                                             </ul>
                                         </div>
@@ -182,12 +185,15 @@
                                 data-bs-target="#modalEdit">
                                 <i class="bi bi-pencil-square me-1"></i> Edit
                             </button>
-                            <a href="<?= base_url('admin/jadwal/hapus/' . $j['id']) ?>"
+                            <button type="button"
                                 class="btn btn-sm btn-outline-danger flex-fill d-inline-flex align-items-center justify-content-center"
                                 style="min-height: 40px;"
-                                onclick="return confirm('Yakin ingin menghapus jadwal ini?')">
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalHapus"
+                                data-delete-url="<?= base_url('admin/jadwal/hapus/' . $j['id']) ?>"
+                                data-delete-label="<?= esc('jadwal ' . $j['mapel'] . ' (' . $j['hari'] . ')', 'attr') ?>">
                                 <i class="bi bi-trash me-1"></i> Hapus
-                            </a>
+                            </button>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -199,16 +205,17 @@
         </div>
     </main>
 
-    <div class="modal fade" id="modalTambah" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
+    <div class="modal fade" id="modalTambah" tabindex="-1" aria-labelledby="modalTambahJadwalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-responsive">
             <form action="<?= base_url('admin/jadwal/tambah') ?>" method="post" class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah Jadwal</h5>
+                    <h5 class="modal-title" id="modalTambahJadwalLabel">Tambah Jadwal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label">Hari</label>
-                        <select name="hari" class="form-select" required>
+                        <label for="tambah-hari" class="form-label">Hari</label>
+                        <select name="hari" id="tambah-hari" class="form-select" required>
                             <option value="">Pilih Hari</option>
                             <option value="Senin">Senin</option>
                             <option value="Selasa">Selasa</option>
@@ -218,36 +225,39 @@
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Mapel</label>
-                        <input type="text" name="mapel" class="form-control" required>
+                        <label for="tambah-mapel" class="form-label">Mata Pelajaran</label>
+                        <input type="text" name="mapel" id="tambah-mapel" class="form-control" placeholder="Contoh: Bahasa Indonesia" required>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Jam Mulai</label>
-                        <input type="time" name="jam_mulai" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Jam Selesai</label>
-                        <input type="time" name="jam_selesai" class="form-control" required>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label for="tambah-jam-mulai" class="form-label">Jam Mulai</label>
+                            <input type="time" name="jam_mulai" id="tambah-jam-mulai" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="tambah-jam-selesai" class="form-label">Jam Selesai</label>
+                            <input type="time" name="jam_selesai" id="tambah-jam-selesai" class="form-control" required>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <button type="button" class="btn btn-modal-cancel" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Jadwal</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <div class="modal fade" id="modalEdit" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
+    <div class="modal fade" id="modalEdit" tabindex="-1" aria-labelledby="modalEditJadwalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-responsive">
             <form action="<?= base_url('admin/jadwal/update') ?>" method="post" class="modal-content">
                 <input type="hidden" name="id" id="edit-id">
                 <div class="modal-header">
-                    <h5 class="modal-title">Edit Jadwal</h5>
+                    <h5 class="modal-title" id="modalEditJadwalLabel">Edit Jadwal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label">Hari</label>
+                        <label for="edit-hari" class="form-label">Hari</label>
                         <select name="hari" id="edit-hari" class="form-select" required>
                             <option value="Senin">Senin</option>
                             <option value="Selasa">Selasa</option>
@@ -257,26 +267,29 @@
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Mapel</label>
+                        <label for="edit-mapel" class="form-label">Mata Pelajaran</label>
                         <input type="text" name="mapel" id="edit-mapel" class="form-control" required>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Jam Mulai</label>
-                        <input type="time" name="jam_mulai" id="edit-jam_mulai" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Jam Selesai</label>
-                        <input type="time" name="jam_selesai" id="edit-jam_selesai" class="form-control" required>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label for="edit-jam_mulai" class="form-label">Jam Mulai</label>
+                            <input type="time" name="jam_mulai" id="edit-jam_mulai" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="edit-jam_selesai" class="form-label">Jam Selesai</label>
+                            <input type="time" name="jam_selesai" id="edit-jam_selesai" class="form-control" required>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Update</button>
+                    <button type="button" class="btn btn-modal-cancel" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
                 </div>
             </form>
         </div>
     </div>
 
+    <?= view('partials/delete_modal') ?>
     <?= view('partials/logout_modal') ?>
 
     <script>
