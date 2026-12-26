@@ -1,0 +1,41 @@
+DEBUG - 2026-12-26 11:50:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-12-26 11:50:08 --> ErrorException: ini_set(): Session ini settings cannot be changed after headers have already been sent (sent from /run/media/hafidz-nugraha/Penyimpanan Linu1/ci4-absensi-sekolah-sederhana/app/Config/Events.php on line 33)
+[Method: GET, Route: /]
+in SYSTEMPATH/Session/Handlers/FileHandler.php on line 74.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/Session/Handlers/FileHandler.php(74): ini_set()
+ 3 SYSTEMPATH/Config/Services.php(697): CodeIgniter\Session\Handlers\FileHandler->__construct()
+ 4 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+ 5 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+ 6 SYSTEMPATH/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+ 7 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+ 8 SYSTEMPATH/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+ 9 SYSTEMPATH/Common.php(1000): CodeIgniter\Config\BaseService::get()
+10 SYSTEMPATH/Common.php(973): service()
+11 APPPATH/Views/auth/login.php(138): session()
+12 SYSTEMPATH/View/View.php(224): include('/run/media/hafidz-nugraha/Penyimpanan Linu1/ci4-absensi-sekolah-sederhana/app/Views/auth/login.php')
+13 SYSTEMPATH/View/View.php(227): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():221}()
+14 SYSTEMPATH/Common.php(1173): CodeIgniter\View\View->render()
+15 APPPATH/Controllers/Auth.php(11): view()
+16 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Auth->login()
+17 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+18 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+19 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+20 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+21 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+22 SYSTEMPATH/rewrite.php(44): require_once('/run/media/hafidz-nugraha/Penyimpanan Linu1/ci4-absensi-sekolah-sederhana/public/index.php')
+DEBUG - 2026-12-26 11:50:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:51:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:51:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:51:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:51:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:51:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:51:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:51:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:51:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:51:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:51:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:51:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:51:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:52:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-26 11:52:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
