@@ -79,27 +79,15 @@
             border-color: #B1C9EF;
         }
 
-        .form-control::placeholder {
-            color: #aaa;
-        }
-
         .btn-primary {
             background-color: #628ECB;
             border-color: #628ECB;
             box-shadow: none !important;
         }
 
-        select.form-select {
-            box-shadow: none !important;
-        }
-
         .btn-primary:hover {
             background-color: #395886;
             border-color: #395886;
-        }
-
-        .form-select:focus {
-            border-color: #8AAEE0;
         }
 
         .copyright-box {
