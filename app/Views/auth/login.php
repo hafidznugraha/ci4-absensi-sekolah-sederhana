@@ -75,6 +75,10 @@
             border-color: #8AAEE0;
         }
 
+        .input-group-text {
+            border-color: #B1C9EF;
+        }
+
         .form-control::placeholder {
             color: #aaa;
         }
@@ -143,28 +147,35 @@
             <?php endif; ?>
 
             <form action="<?= base_url('auth/process') ?>" method="post">
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email:</label>
+                <div class="form-floating mb-3">
                     <input
                         type="email"
                         id="email"
                         name="email"
                         class="form-control"
+                        placeholder="Email"
                         required>
+                    <label for="email">Email</label>
                 </div>
-                <div class="mb-3">
-                    <label for="password" class="form-label">Kata Sandi:</label>
-                    <div class="input-group">
+                <div class="input-group mb-3">
+                    <div class="form-floating">
                         <input
                             type="password"
                             id="password"
                             name="password"
                             class="form-control"
+                            placeholder="Kata Sandi"
                             required>
-                        <span class="input-group-text" id="togglePassword" style="cursor: pointer;">
-                            <i class="bi bi-eye"></i>
-                        </span>
+                        <label for="password">Kata Sandi</label>
                     </div>
+                    <button
+                        type="button"
+                        class="input-group-text"
+                        id="togglePassword"
+                        aria-label="Tampilkan atau sembunyikan kata sandi"
+                        style="cursor: pointer;">
+                        <i class="bi bi-eye"></i>
+                    </button>
                 </div>
                 <button type="submit" class="btn btn-primary w-100">Masuk</button>
             </form>
